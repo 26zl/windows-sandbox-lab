@@ -9,21 +9,22 @@ on:
       - "*.wsb.template"
       - ".github/workflows/lint.yml"
       - ".psscriptanalyzer.psd1"
+  # Unfiltered: PSScriptAnalyzer and "Validate tools.json" are required checks on main, and a
+  # pull request that never starts them stays blocked.
   pull_request:
-    paths:
-      - "**/*.ps1"
-      - "tools.json"
-      - "*.wsb.template"
-      - ".github/workflows/lint.yml"
-      - ".psscriptanalyzer.psd1"
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   psscriptanalyzer:
     name: PSScriptAnalyzer
     runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2
@@ -52,6 +53,7 @@ jobs:
   pester:
     name: Pester
     runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2
@@ -67,6 +69,7 @@ jobs:
   validate-json:
     name: Validate tools.json
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2

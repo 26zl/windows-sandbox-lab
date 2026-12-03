@@ -30,10 +30,10 @@ the fullstack box every session gets.
 ## Workflow
 
 1. Branch from `main` and open a pull request against `main`.
-2. CI (`.github/workflows/lint.yml`) runs on pull requests and on pushes to
-   `main` when a `*.ps1` file, `tools.json`, the `.wsb` template, the analyzer
-   settings or the workflow itself change: PSScriptAnalyzer and Pester on
-   `windows-latest`, and the `tools.json` validation on Ubuntu.
+2. CI (`.github/workflows/lint.yml`) runs on every pull request, and on pushes
+   to `main` when a `*.ps1` file, `tools.json`, the `.wsb` template, the
+   analyzer settings or the workflow itself change: PSScriptAnalyzer and Pester
+   on `windows-latest`, and the `tools.json` validation on Ubuntu.
 
 ## Checks
 
