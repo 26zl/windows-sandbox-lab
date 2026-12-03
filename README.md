@@ -18,7 +18,9 @@ a throwaway, fully-provisioned Windows box in minutes — and, unlike a bare san
 what ran inside it.
 
 - **Disposable** — built-in Windows Sandbox VM; everything is gone on close.
-- **Tooled** — pick a profile, winget installs the latest versions automatically.
+- **Tooled** — pick a profile, winget installs the latest release of each package automatically.
+  A winget ID that names a version (Python 3.13, JDK 21, .NET 9, PostgreSQL 18 and others) gets
+  the newest release of that version.
 - **Watched** — PowerShell script-block/module logging and command-line process auditing are on
   by default, plus Sysmon where the built-in Windows 11 feature is available — so you can see
   what software did.
@@ -83,7 +85,7 @@ default is always included, and duplicates are de-duplicated automatically:
 | **default** | Go, Rust, Python 3.13, JDK 21, Node LTS, Ruby, PHP, Zig, .NET 9 SDK+runtime, VS Build Tools, VC++ redistributables, CMake, Git, 7-Zip, Sysinternals, PowerShell 7, VS Code, Notepad++ |
 | **datascience** | Miniconda, uv, R, RStudio, VS Code (JupyterLab via `uv tool install`) |
 | **devops** | Terraform, kubectl, k9s, Helm, AWS/Azure/gcloud CLIs *(client-only — no local containers, see note)* |
-| **database** | DBeaver, PostgreSQL, SQLite, SQL Server 2022 Express, SSMS |
+| **database** | DBeaver, PostgreSQL 18, SQLite, SQL Server 2022 Express, SSMS |
 | **web** | Firefox, Chrome, Brave, Bruno, Postman, VS Code |
 | **security** | x64dbg, Detect It Easy, PE-bear, HxD, Resource Hacker, dnSpyEx, ILSpy, System Informer, YARA, FLOSS, Wireshark, mitmproxy + Ghidra/PEStudio/capa/CyberChef/CFF Explorer (auto-listed for manual download) |
 | **pentest** | Nmap, Wireshark, Burp Suite Community, ffuf (sqlmap via pip) |
