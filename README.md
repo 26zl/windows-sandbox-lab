@@ -37,6 +37,10 @@ what ran inside it.
 - [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-overview) enabled
 - Sysmon monitoring needs a Windows 11 build with the built-in Sysmon feature; PowerShell +
   process-creation logging work on every supported build
+- A PowerShell session that may run local scripts. Windows PowerShell blocks them by default
+  (`Restricted`), which stops both quick-start paths at `setup.ps1`;
+  `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` allows them for the current
+  window only
 
 ## Quick start
 
@@ -48,8 +52,8 @@ start sandbox.wsb
 ```
 
 > The one-liner tracks `main` — read [`install.ps1`](install.ps1) first if you want to audit it.
-> Prefer a pinned version? Clone a release instead:
-> `git clone --depth 1 --branch v1.0.0 https://github.com/26zl/windows-sandbox-lab.git`
+> There are no tagged releases yet; for a fixed version, clone the repository and check out a
+> commit you have reviewed.
 
 **Or clone** (gives you profile selection):
 
@@ -147,9 +151,11 @@ context-menu entries.
 - Clipboard sharing with the host is **on** (for convenience); `scripts/` mapped read-only
 
 > "Isolated" means disk/process isolation on a disposable VM — **not** clipboard or network
-> isolation. Outbound internet is open and the host clipboard is reachable from inside. For
-> hostile software use the `-Offline` mode (or set `<ClipboardRedirection>Disable</ClipboardRedirection>`
-> and `<Networking>Disable</Networking>` in the template yourself).
+> isolation. Outbound internet, your local network and the host clipboard are reachable from
+> inside. For hostile software use the `-Offline` mode. To cut only the clipboard, set
+> `<ClipboardRedirection>Disable</ClipboardRedirection>` in the template yourself; do not disable
+> networking there, because without `-Offline` `autostart.ps1` waits for the network and gives up
+> before it configures any logging.
 
 ## Adding a tool
 
