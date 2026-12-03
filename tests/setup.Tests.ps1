@@ -58,4 +58,14 @@ Describe 'setup.ps1' {
         $wsb | Should -Match '<ClipboardRedirection>Disable</ClipboardRedirection>'
         $wsb | Should -Match 'launch\.cmd -Offline'
     }
+
+    It 'maps only scripts/ from the host, read-only' {
+        $dir = Copy-LabFixture -Base $TestDrive
+        Invoke-Setup -Dir $dir | Should -Be 0
+
+        $mapped = @(([xml](Get-Content -Raw (Join-Path $dir 'sandbox.wsb'))).Configuration.MappedFolders.MappedFolder)
+        $mapped.Count | Should -Be 1
+        $mapped[0].HostFolder | Should -Match 'scripts$'
+        $mapped[0].ReadOnly | Should -Be 'true'
+    }
 }
