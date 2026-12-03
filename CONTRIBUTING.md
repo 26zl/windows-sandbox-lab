@@ -40,11 +40,11 @@ the fullstack box every session gets.
 The same checks CI runs, from a clone in `pwsh`:
 
 ```powershell
-# Static analysis. CI fails on Warning or Error; the settings exclude only
-# PSAvoidUsingWriteHost.
+# Static analysis. CI fails on a syntax error, Warning or Error; the settings
+# exclude only PSAvoidUsingWriteHost.
 Install-Module PSScriptAnalyzer -Scope CurrentUser
 Get-ChildItem -Path . -Filter *.ps1 -Recurse |
-    ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error }
+    ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error,ParseError }
 
 # Pester tests for setup.ps1: profile resolution, de-duplication, sandbox.wsb
 # generation. They run setup.ps1 in a child pwsh against a copy under Pester's

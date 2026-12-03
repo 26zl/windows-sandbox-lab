@@ -40,8 +40,9 @@ jobs:
       - name: Run PSScriptAnalyzer
         shell: pwsh
         run: |
+          # ParseError must be listed: the -Severity filter otherwise drops syntax errors.
           $results = Get-ChildItem -Path . -Filter *.ps1 -Recurse |
-            ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error }
+            ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error,ParseError }
 
           if ($results) {
             $results | Format-Table -AutoSize
