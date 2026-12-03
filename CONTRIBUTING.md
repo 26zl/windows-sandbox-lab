@@ -68,6 +68,9 @@ syntax check.
   stays CRLF for `cmd.exe`.
 - No binaries in the repository; `.gitignore` blocks installers. Tools come
   from winget, or are pre-staged into `scripts/` by the user for offline mode.
+- `.gitignore` ignores everything in `scripts/` except `autostart.ps1` and
+  `launch.cmd`, so nothing staged there is committed by accident. A new
+  tracked file in `scripts/` needs its own `!scripts/<name>` line.
 
 ## License
 
