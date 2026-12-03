@@ -338,8 +338,8 @@ else {
                     $lastOut = & winget install --id $tool.wingetId --source winget --silent --accept-package-agreements --accept-source-agreements 2>&1
                 }
                 $lastCode = $LASTEXITCODE
-                # 0 = installed; -1978335189 / -1978335188 = already installed / no applicable update
-                if ($lastCode -eq 0 -or $lastCode -eq -1978335189 -or $lastCode -eq -1978335188) {
+                # 0 = installed; -1978335189 = no applicable update; -1978335135 = already installed
+                if ($lastCode -eq 0 -or $lastCode -eq -1978335189 -or $lastCode -eq -1978335135) {
                     if ($lastCode -eq 0) { Write-SetupLog "OK" "$($tool.name) installed" }
                     else { Write-SetupLog "OK" "$($tool.name) already installed" }
                     $succeeded++; $installed = $true; break
