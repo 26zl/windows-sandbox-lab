@@ -41,7 +41,7 @@
     ],
     "database": [
       { "name": "DBeaver Community", "wingetId": "DBeaver.DBeaver.Community", "enabled": true },
-      { "name": "PostgreSQL", "wingetId": "PostgreSQL.PostgreSQL", "enabled": true },
+      { "name": "PostgreSQL 18", "wingetId": "PostgreSQL.PostgreSQL.18", "enabled": true },
       { "name": "SQLite", "wingetId": "SQLite.SQLite", "enabled": true },
       { "name": "SQL Server 2022 Express", "wingetId": "Microsoft.SQLServer.2022.Express", "enabled": true },
       { "name": "SQL Server Management Studio (SSMS)", "wingetId": "Microsoft.SQLServerManagementStudio", "enabled": true }

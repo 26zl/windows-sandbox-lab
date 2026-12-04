@@ -30,21 +30,21 @@ the fullstack box every session gets.
 ## Workflow
 
 1. Branch from `main` and open a pull request against `main`.
-2. CI (`.github/workflows/lint.yml`) runs on pull requests and on pushes to
-   `main` when a `*.ps1` file, `tools.json`, the `.wsb` template, the analyzer
-   settings or the workflow itself change: PSScriptAnalyzer and Pester on
-   `windows-latest`, and the `tools.json` validation on Ubuntu.
+2. CI (`.github/workflows/lint.yml`) runs on every pull request, and on pushes
+   to `main` when a `*.ps1` file, `tools.json`, the `.wsb` template, the
+   analyzer settings or the workflow itself change: PSScriptAnalyzer and Pester
+   on `windows-latest`, and the `tools.json` validation on Ubuntu.
 
 ## Checks
 
 The same checks CI runs, from a clone in `pwsh`:
 
 ```powershell
-# Static analysis. CI fails on Warning or Error; the settings exclude only
-# PSAvoidUsingWriteHost.
+# Static analysis. CI fails on a syntax error, Warning or Error; the settings
+# exclude only PSAvoidUsingWriteHost.
 Install-Module PSScriptAnalyzer -Scope CurrentUser
 Get-ChildItem -Path . -Filter *.ps1 -Recurse |
-    ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error }
+    ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error,ParseError }
 
 # Pester tests for setup.ps1: profile resolution, de-duplication, sandbox.wsb
 # generation. They run setup.ps1 in a child pwsh against a copy under Pester's
@@ -68,6 +68,9 @@ syntax check.
   stays CRLF for `cmd.exe`.
 - No binaries in the repository; `.gitignore` blocks installers. Tools come
   from winget, or are pre-staged into `scripts/` by the user for offline mode.
+- `.gitignore` ignores everything in `scripts/` except `autostart.ps1` and
+  `launch.cmd`, so nothing staged there is committed by accident. A new
+  tracked file in `scripts/` needs its own `!scripts/<name>` line.
 
 ## License
 

@@ -9,21 +9,22 @@ on:
       - "*.wsb.template"
       - ".github/workflows/lint.yml"
       - ".psscriptanalyzer.psd1"
+  # Unfiltered: PSScriptAnalyzer and "Validate tools.json" are required checks on main, and a
+  # pull request that never starts them stays blocked.
   pull_request:
-    paths:
-      - "**/*.ps1"
-      - "tools.json"
-      - "*.wsb.template"
-      - ".github/workflows/lint.yml"
-      - ".psscriptanalyzer.psd1"
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   psscriptanalyzer:
     name: PSScriptAnalyzer
     runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2
@@ -39,8 +40,9 @@ jobs:
       - name: Run PSScriptAnalyzer
         shell: pwsh
         run: |
+          # ParseError must be listed: the -Severity filter otherwise drops syntax errors.
           $results = Get-ChildItem -Path . -Filter *.ps1 -Recurse |
-            ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error }
+            ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .psscriptanalyzer.psd1 -Severity Warning,Error,ParseError }
 
           if ($results) {
             $results | Format-Table -AutoSize
@@ -52,6 +54,7 @@ jobs:
   pester:
     name: Pester
     runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2
@@ -67,6 +70,7 @@ jobs:
   validate-json:
     name: Validate tools.json
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2

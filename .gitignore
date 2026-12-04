@@ -1,9 +1,10 @@
 # Generated files
 *.wsb
-scripts/tools.json
 
-# Pre-staged offline-mode artifacts (dropped into scripts/ by the user)
-scripts/sysmonconfig.xml
+# Everything else in scripts/ is generated (tools.json) or pre-staged by the user for offline mode
+scripts/*
+!scripts/autostart.ps1
+!scripts/launch.cmd
 
 # Binaries / installers
 *.exe

@@ -17,4 +17,4 @@ weaknesses in Windows Sandbox belong upstream with Microsoft, not here.
 
 ## Supported versions
 
-Only the latest release and `main` are supported.
+Only `main` is supported; there are no tagged releases yet.
