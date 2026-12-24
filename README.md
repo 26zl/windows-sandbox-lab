@@ -76,7 +76,7 @@ default is always included, and duplicates are de-duplicated automatically:
 
 ```powershell
 .\setup.ps1 -Profiles datascience,web        # default + two profiles
-.\setup.ps1 -Profiles security               # default + reverse-engineering tools
+.\setup.ps1 -Profiles security               # default + reverse-engineering tools (network and clipboard stay on)
 .\setup.ps1 -Profiles security -Offline      # hardened, network-disabled box (see below)
 ```
 

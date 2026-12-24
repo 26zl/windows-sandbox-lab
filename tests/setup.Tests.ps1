@@ -68,4 +68,21 @@ Describe 'setup.ps1' {
         $mapped[0].HostFolder | Should -Match 'scripts$'
         $mapped[0].ReadOnly | Should -Be 'true'
     }
+
+    It 'keeps the mapped folder valid XML when the host path holds & and a quote' {
+        $dir = Copy-LabFixture -Base (Join-Path $TestDrive "R&D lab's")
+        Invoke-Setup -Dir $dir | Should -Be 0
+
+        $mapped = ([xml](Get-Content -Raw (Join-Path $dir 'sandbox.wsb'))).Configuration.MappedFolders.MappedFolder
+        $mapped.HostFolder | Should -Be "$dir\scripts"
+    }
+
+    It 'warns when the security profile is used without -Offline, and not with it' {
+        $dir = Copy-LabFixture -Base $TestDrive
+        $online = & pwsh -NoProfile -File (Join-Path $dir 'setup.ps1') -Profiles security *>&1 | Out-String
+        $online | Should -Match 'Add -Offline'
+
+        $offline = & pwsh -NoProfile -File (Join-Path $dir 'setup.ps1') -Profiles security -Offline *>&1 | Out-String
+        $offline | Should -Not -Match 'Add -Offline'
+    }
 }

@@ -59,6 +59,10 @@ foreach ($name in $requestedProfiles) {
     foreach ($t in $config.profiles.$name) { $selected.Add($t) }
 }
 
+if (-not $Offline -and $requestedProfiles -contains 'security') {
+    Write-Warning "The security profile alone keeps networking and the host clipboard on. Add -Offline before opening untrusted samples."
+}
+
 $seen = [System.Collections.Generic.HashSet[string]]::new()
 $resolved = foreach ($t in $selected) {
     $key = if ($t.wingetId) { $t.wingetId } else { $t.name }
